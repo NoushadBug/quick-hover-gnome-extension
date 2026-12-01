@@ -1,188 +1,309 @@
-/* Quick Hover — a small dark card that reads well over any wallpaper and in
- * both shell themes. Every value here is static CSS; nothing animates. */
+/* Quick Hover — a small, rounded hover card.
+ *
+ * Pure St CSS: no GL effects, no gradients, no animations, no external assets.
+ * Every colour has a dark and a light variant, selected from the user's
+ * "color-scheme" preference (lib/card.js). The palette is intentionally close
+ * to the shell's own appearance in either mode, so the card looks native and
+ * text stays readable on any wallpaper.
+ */
+
+/* ------------------------------------------------------------- geometry */
 
 .qh-card {
     width: 304px;
-    padding-top: 12px;
-    padding-right: 14px;
-    padding-bottom: 13px;
-    padding-left: 14px;
-    spacing: 2px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    background-color: rgba(22, 22, 28, 0.97);
-    box-shadow: 0 14px 34px 2px rgba(0, 0, 0, 0.55);
-    color: #f2f2f6;
+    padding: 13px 14px 14px 14px;
+    spacing: 1px;
+    border: 1px solid;
+    border-radius: 18px;
+    color: #f6f7fb;
 }
 
 .qh-head {
-    spacing: 8px;
-    margin-bottom: 10px;
+    spacing: 9px;
+    margin-bottom: 11px;
+}
+
+.qh-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid;
+}
+
+.qh-head-icon {
+    icon-size: 13px;
 }
 
 .qh-title {
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: rgba(242, 242, 246, 0.70);
 }
 
-.qh-head-icon {
-    color: #8fb8ff;
-}
-
-.qh-badge {
-    font-size: 9px;
+.qh-badge,
+.qh-pill {
+    font-size: 9.5px;
     font-weight: 700;
-    padding: 2px 7px;
+    font-family: monospace;
+    padding: 2px 8px;
+    border: 1px solid;
     border-radius: 999px;
-    color: rgba(242, 242, 246, 0.62);
-    background-color: rgba(255, 255, 255, 0.07);
 }
-
-.qh-tone-ok { color: #7ee2a8; }
-.qh-tone-warn { color: #ffcf87; }
-.qh-tone-accent { color: #a9c8ff; }
-.qh-tone-muted { color: rgba(242, 242, 246, 0.62); }
-
-.qh-badge.qh-tone-ok { background-color: rgba(80, 200, 130, 0.16); }
-.qh-badge.qh-tone-warn { background-color: rgba(255, 190, 100, 0.14); }
 
 .qh-primary {
-    spacing: 1px;
+    spacing: 2px;
 }
 
 .qh-primary-head {
-    spacing: 8px;
+    spacing: 9px;
 }
 
 .qh-ssid {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 .qh-primary-value {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: rgba(242, 242, 246, 0.72);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: monospace;
 }
 
 .qh-sub {
     font-size: 10.5px;
-    color: rgba(242, 242, 246, 0.52);
 }
 
 .qh-signal {
     spacing: 2px;
-    margin-left: 2px;
+    margin-left: 1px;
 }
 
 .qh-signal-bar {
     width: 3px;
-    border-radius: 1px;
-    background-color: rgba(255, 255, 255, 0.16);
-}
-
-.qh-signal-bar.qh-on {
-    background-color: #8fb8ff;
+    border-radius: 1.5px;
 }
 
 .qh-divider {
     height: 1px;
-    margin-top: 8px;
-    margin-bottom: 8px;
-    background-color: rgba(255, 255, 255, 0.09);
+    margin-top: 9px;
+    margin-bottom: 9px;
 }
 
 .qh-group {
-    spacing: 8px;
-    margin-top: 6px;
-    margin-bottom: 4px;
-}
-
-.qh-group-label {
-    font-size: 8.5px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: rgba(242, 242, 246, 0.45);
-}
-
-.qh-group-count {
-    font-size: 8.5px;
-    font-weight: 700;
-    color: rgba(242, 242, 246, 0.32);
-}
-
-.qh-device {
+    margin-top: 4px;
     margin-bottom: 6px;
 }
 
-.qh-device-head {
-    spacing: 8px;
+.qh-group-label,
+.qh-group-count {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
 }
 
-.qh-device-icon {
-    color: rgba(242, 242, 246, 0.65);
+.qh-group-count {
+    font-family: monospace;
+    letter-spacing: 0;
+}
+
+.qh-device {
+    margin-bottom: 7px;
+}
+
+.qh-device-head {
+    spacing: 9px;
 }
 
 .qh-device-label {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .qh-device-sub {
     font-size: 9.5px;
-    color: rgba(242, 242, 246, 0.45);
-}
-
-.qh-device-value {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: rgba(242, 242, 246, 0.60);
 }
 
 .qh-dot {
     width: 5px;
     height: 5px;
     border-radius: 999px;
-    background-color: #8fb8ff;
 }
 
-.qh-bar-track {
-    height: 3px;
-    border-radius: 2px;
-    margin-top: 5px;
-    background-color: rgba(255, 255, 255, 0.10);
-}
-
+.qh-bar-track,
 .qh-bar-fill {
     height: 3px;
     border-radius: 2px;
-    background-color: #8fb8ff;
+}
+
+.qh-bar-track {
+    margin-top: 6px;
 }
 
 .qh-meta {
     spacing: 10px;
-    margin-top: 3px;
+    margin-top: 2px;
+    margin-bottom: 2px;
 }
 
-.qh-meta-label {
+.qh-meta-label,
+.qh-meta-value {
     font-size: 10px;
-    color: rgba(242, 242, 246, 0.45);
 }
 
 .qh-meta-value {
-    font-size: 10px;
     font-family: monospace;
-    color: rgba(242, 242, 246, 0.82);
 }
 
 .qh-note {
     font-size: 11px;
-    color: rgba(242, 242, 246, 0.70);
 }
 
 .qh-note.qh-dim {
     font-size: 10px;
-    color: rgba(242, 242, 246, 0.42);
 }
+
+/* --------------------------------------------------------- dark palette */
+
+.qh-card.qh-theme-dark {
+    background-color: rgba(18, 18, 26, 0.96);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px 2px rgba(0, 0, 0, 0.55);
+    color: #f6f7fb;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.qh-theme-dark .qh-chip {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.qh-theme-dark .qh-head-icon { color: #9dc0ff; }
+.qh-card.qh-theme-dark.qh-audio .qh-head-icon { color: #86e3b4; }
+
+.qh-theme-dark .qh-title { color: rgba(246, 247, 251, 0.68); }
+
+.qh-theme-dark .qh-badge,
+.qh-theme-dark .qh-pill {
+    color: rgba(246, 247, 251, 0.72);
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.qh-theme-dark .qh-tone-ok { color: #7fe3ac; }
+.qh-theme-dark .qh-tone-warn { color: #ffcf87; }
+.qh-theme-dark .qh-tone-accent { color: #a9c8ff; }
+.qh-theme-dark .qh-tone-muted { color: rgba(246, 247, 251, 0.62); }
+
+.qh-theme-dark .qh-badge.qh-tone-ok,
+.qh-theme-dark .qh-pill.qh-tone-ok {
+    background-color: rgba(80, 205, 135, 0.16);
+    border-color: rgba(80, 205, 135, 0.14);
+}
+
+.qh-theme-dark .qh-badge.qh-tone-warn,
+.qh-theme-dark .qh-pill.qh-tone-warn {
+    background-color: rgba(255, 190, 100, 0.14);
+    border-color: rgba(255, 190, 100, 0.12);
+}
+
+.qh-theme-dark .qh-badge.qh-tone-accent,
+.qh-theme-dark .qh-pill.qh-tone-accent {
+    background-color: rgba(157, 192, 255, 0.14);
+    border-color: rgba(157, 192, 255, 0.12);
+}
+
+.qh-theme-dark .qh-primary-value { color: rgba(246, 247, 251, 0.66); }
+.qh-theme-dark .qh-sub { color: rgba(246, 247, 251, 0.56); }
+
+.qh-theme-dark .qh-signal-bar { background-color: rgba(255, 255, 255, 0.18); }
+.qh-theme-dark .qh-signal-bar.qh-on { background-color: #9dc0ff; }
+.qh-theme-dark .qh-divider { background-color: rgba(255, 255, 255, 0.09); }
+.qh-theme-dark .qh-group-label { color: rgba(246, 247, 251, 0.48); }
+.qh-theme-dark .qh-group-count { color: rgba(246, 247, 251, 0.34); }
+
+.qh-theme-dark .qh-device-icon { color: rgba(246, 247, 251, 0.66); }
+.qh-theme-dark .qh-device-sub { color: rgba(246, 247, 251, 0.48); }
+.qh-theme-dark .qh-dot {
+    background-color: #9dc0ff;
+    box-shadow: 0 0 7px 1px rgba(157, 192, 255, 0.45);
+}
+.qh-theme-dark .qh-bar-track { background-color: rgba(255, 255, 255, 0.12); }
+.qh-theme-dark .qh-bar-fill { background-color: #9dc0ff; }
+
+.qh-theme-dark .qh-meta-label { color: rgba(246, 247, 251, 0.50); }
+.qh-theme-dark .qh-meta-value { color: rgba(246, 247, 251, 0.86); }
+.qh-theme-dark .qh-note { color: rgba(246, 247, 251, 0.74); }
+.qh-theme-dark .qh-note.qh-dim { color: rgba(246, 247, 251, 0.44); }
+
+/* -------------------------------------------------------- light palette */
+
+.qh-card.qh-theme-light {
+    background-color: rgba(252, 252, 255, 0.97);
+    border-color: rgba(20, 22, 45, 0.13);
+    box-shadow: 0 18px 44px 2px rgba(20, 22, 45, 0.22);
+    color: #1b1c26;
+}
+
+.qh-theme-light .qh-chip {
+    background-color: rgba(20, 22, 45, 0.05);
+    border-color: rgba(20, 22, 45, 0.06);
+}
+
+.qh-theme-light .qh-head-icon { color: #2f6fd0; }
+.qh-card.qh-theme-light.qh-audio .qh-head-icon { color: #188459; }
+
+.qh-theme-light .qh-title { color: rgba(27, 28, 38, 0.58); }
+
+.qh-theme-light .qh-badge,
+.qh-theme-light .qh-pill {
+    color: rgba(27, 28, 38, 0.70);
+    background-color: rgba(20, 22, 45, 0.05);
+    border-color: rgba(20, 22, 45, 0.05);
+}
+
+.qh-theme-light .qh-tone-ok { color: #147a4c; }
+.qh-theme-light .qh-tone-warn { color: #9a620d; }
+.qh-theme-light .qh-tone-accent { color: #2f6fd0; }
+.qh-theme-light .qh-tone-muted { color: rgba(27, 28, 38, 0.55); }
+
+.qh-theme-light .qh-badge.qh-tone-ok,
+.qh-theme-light .qh-pill.qh-tone-ok {
+    background-color: rgba(31, 163, 101, 0.10);
+    border-color: rgba(31, 163, 101, 0.10);
+}
+
+.qh-theme-light .qh-badge.qh-tone-warn,
+.qh-theme-light .qh-pill.qh-tone-warn {
+    background-color: rgba(215, 145, 35, 0.11);
+    border-color: rgba(215, 145, 35, 0.10);
+}
+
+.qh-theme-light .qh-badge.qh-tone-accent,
+.qh-theme-light .qh-pill.qh-tone-accent {
+    background-color: rgba(47, 111, 208, 0.10);
+    border-color: rgba(47, 111, 208, 0.10);
+}
+
+.qh-theme-light .qh-primary-value { color: rgba(27, 28, 38, 0.60); }
+.qh-theme-light .qh-sub { color: rgba(27, 28, 38, 0.55); }
+
+.qh-theme-light .qh-signal-bar { background-color: rgba(20, 22, 45, 0.14); }
+.qh-theme-light .qh-signal-bar.qh-on { background-color: #2f6fd0; }
+.qh-theme-light .qh-divider { background-color: rgba(20, 22, 45, 0.10); }
+.qh-theme-light .qh-group-label { color: rgba(27, 28, 38, 0.45); }
+.qh-theme-light .qh-group-count { color: rgba(27, 28, 38, 0.34); }
+
+.qh-theme-light .qh-device-icon { color: rgba(27, 28, 38, 0.58); }
+.qh-theme-light .qh-device-sub { color: rgba(27, 28, 38, 0.50); }
+.qh-theme-light .qh-dot {
+    background-color: #2f6fd0;
+    box-shadow: 0 0 7px 1px rgba(47, 111, 208, 0.22);
+}
+.qh-theme-light .qh-bar-track { background-color: rgba(20, 22, 45, 0.10); }
+.qh-theme-light .qh-bar-fill { background-color: #2f6fd0; }
+
+.qh-theme-light .qh-meta-label { color: rgba(27, 28, 38, 0.48); }
+.qh-theme-light .qh-meta-value { color: rgba(27, 28, 38, 0.82); }
+.qh-theme-light .qh-note { color: rgba(27, 28, 38, 0.70); }
+.qh-theme-light .qh-note.qh-dim { color: rgba(27, 28, 38, 0.44); }
