@@ -1,0 +1,188 @@
+/* Quick Hover — a small dark card that reads well over any wallpaper and in
+ * both shell themes. Every value here is static CSS; nothing animates. */
+
+.qh-card {
+    width: 304px;
+    padding-top: 12px;
+    padding-right: 14px;
+    padding-bottom: 13px;
+    padding-left: 14px;
+    spacing: 2px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background-color: rgba(22, 22, 28, 0.97);
+    box-shadow: 0 14px 34px 2px rgba(0, 0, 0, 0.55);
+    color: #f2f2f6;
+}
+
+.qh-head {
+    spacing: 8px;
+    margin-bottom: 10px;
+}
+
+.qh-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(242, 242, 246, 0.70);
+}
+
+.qh-head-icon {
+    color: #8fb8ff;
+}
+
+.qh-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: rgba(242, 242, 246, 0.62);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.qh-tone-ok { color: #7ee2a8; }
+.qh-tone-warn { color: #ffcf87; }
+.qh-tone-accent { color: #a9c8ff; }
+.qh-tone-muted { color: rgba(242, 242, 246, 0.62); }
+
+.qh-badge.qh-tone-ok { background-color: rgba(80, 200, 130, 0.16); }
+.qh-badge.qh-tone-warn { background-color: rgba(255, 190, 100, 0.14); }
+
+.qh-primary {
+    spacing: 1px;
+}
+
+.qh-primary-head {
+    spacing: 8px;
+}
+
+.qh-ssid {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.qh-primary-value {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: rgba(242, 242, 246, 0.72);
+}
+
+.qh-sub {
+    font-size: 10.5px;
+    color: rgba(242, 242, 246, 0.52);
+}
+
+.qh-signal {
+    spacing: 2px;
+    margin-left: 2px;
+}
+
+.qh-signal-bar {
+    width: 3px;
+    border-radius: 1px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.qh-signal-bar.qh-on {
+    background-color: #8fb8ff;
+}
+
+.qh-divider {
+    height: 1px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.qh-group {
+    spacing: 8px;
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.qh-group-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(242, 242, 246, 0.45);
+}
+
+.qh-group-count {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: rgba(242, 242, 246, 0.32);
+}
+
+.qh-device {
+    margin-bottom: 6px;
+}
+
+.qh-device-head {
+    spacing: 8px;
+}
+
+.qh-device-icon {
+    color: rgba(242, 242, 246, 0.65);
+}
+
+.qh-device-label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.qh-device-sub {
+    font-size: 9.5px;
+    color: rgba(242, 242, 246, 0.45);
+}
+
+.qh-device-value {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(242, 242, 246, 0.60);
+}
+
+.qh-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: #8fb8ff;
+}
+
+.qh-bar-track {
+    height: 3px;
+    border-radius: 2px;
+    margin-top: 5px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.qh-bar-fill {
+    height: 3px;
+    border-radius: 2px;
+    background-color: #8fb8ff;
+}
+
+.qh-meta {
+    spacing: 10px;
+    margin-top: 3px;
+}
+
+.qh-meta-label {
+    font-size: 10px;
+    color: rgba(242, 242, 246, 0.45);
+}
+
+.qh-meta-value {
+    font-size: 10px;
+    font-family: monospace;
+    color: rgba(242, 242, 246, 0.82);
+}
+
+.qh-note {
+    font-size: 11px;
+    color: rgba(242, 242, 246, 0.70);
+}
+
+.qh-note.qh-dim {
+    font-size: 10px;
+    color: rgba(242, 242, 246, 0.42);
+}

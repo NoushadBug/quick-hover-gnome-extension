@@ -1,0 +1,11 @@
+{
+    "uuid": "quick-hover@noushadbhuiyan.com",
+    "name": "Quick Hover",
+    "description": "Hover the Wi-Fi, Bluetooth or sound glyph in the top bar for an instant details card: network link, security and address, connected Bluetooth devices with battery, and every audio output and input with live volume. The panel is left untouched, and the card follows a bottom panel too. No settings, no subprocesses, no background polling.",
+    "shell-version": [
+        "46",
+        "48"
+    ],
+    "url": "https://noushadbhuiyan.com",
+    "version-name": "1.0"
+}
